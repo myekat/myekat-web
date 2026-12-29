@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "check": "node scripts/check-primer.mjs && tsc --noEmit"
+    "check": "node scripts/check-primer.mjs && next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@primer/octicons-react": "^19.44.0",
