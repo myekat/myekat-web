@@ -1,7 +1,7 @@
 # Agent guide
 
 Landing page of «Φροντίδα στο σπίτι ΕΚΑΤ».
-Stack: Next.js (static export), React, TypeScript, GitHub Primer, GitHub Pages.
+Stack: Next.js (static export), React, TypeScript, GitHub Primer Brand, GitHub Pages.
 
 ## Workflow (always)
 
@@ -22,7 +22,7 @@ npm run build   # static site in out/
 
 ## Hard rules
 
-- UI is Primer only. See `.github/skills/primer-ui`. No custom CSS.
+- UI is Primer Brand only. See `.github/skills/primer-ui`. No custom CSS.
 - Every visible text lives in `content/site.json`.
 - No invented claims, testimonials, numbers or prices. Ask the owner.
 - Health, nursing and subsidy claims need the owner's confirmation before they are published.

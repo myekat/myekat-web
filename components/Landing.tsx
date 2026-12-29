@@ -1,7 +1,7 @@
 "use client";
 
-import { Details, Button, Heading, Link, LinkButton, PageLayout, Stack, Text } from "@primer/react";
-import { AccessibilityIcon, DeviceMobileIcon, HeartIcon, PeopleIcon, PlusCircleIcon, SparkleIcon } from "@primer/octicons-react";
+import { Button, CTABanner, FAQ, Grid, Hero, InlineLink, Pillar, Section, SectionIntro, Stack, Text } from "@primer/react-brand";
+import { AccessibilityIcon, HeartIcon, PeopleIcon, PlusCircleIcon, SparkleIcon } from "@primer/octicons-react";
 import { content } from "@/content/site";
 
 const { business, hero, services, about, faq, closing, footer } = content;
@@ -15,73 +15,92 @@ const icons: Record<string, typeof HeartIcon> = {
   accessibility: AccessibilityIcon,
 };
 const tel = `tel:${business.phone}`;
+const call = `${hero.cta} ${business.phoneLabel}`;
 
 export function Landing() {
   return (
-    <PageLayout containerWidth="medium">
-      <PageLayout.Header divider="line">
-        <Stack direction="horizontal" justify="space-between" align="center" wrap="wrap">
+    <>
+      <header>
+        <Stack direction="horizontal" justifyContent="space-between" alignItems="center" flexWrap="wrap">
           <Text weight="semibold">{business.name}</Text>
-          <LinkButton href={tel} leadingVisual={DeviceMobileIcon}>{business.phoneLabel}</LinkButton>
+          <Button as="a" href={tel} variant="secondary" hasArrow={false}>{business.phoneLabel}</Button>
         </Stack>
-      </PageLayout.Header>
+      </header>
 
-      <PageLayout.Content>
-        <Stack gap="spacious">
-          <Stack align="start" paddingBlock="spacious">
-            <Text size="large">{hero.tagline}</Text>
-            <Heading as="h1" variant="large">{hero.title}</Heading>
-            <Text as="p" size="large">{hero.text}</Text>
-            <LinkButton href={tel} variant="primary" size="large">{hero.cta} {business.phoneLabel}</LinkButton>
-          </Stack>
+      <main>
+        <Hero align="center">
+          <Hero.Eyebrow>
+            <Text>{hero.tagline}</Text>
+          </Hero.Eyebrow>
+          <Hero.Heading>{hero.title}</Hero.Heading>
+          <Hero.Description>{hero.text}</Hero.Description>
+          <Hero.PrimaryAction href={tel}>{call}</Hero.PrimaryAction>
+        </Hero>
 
-          <Stack as="section" aria-labelledby="services">
-            <Heading as="h2" id="services" variant="medium">{services.title}</Heading>
+        <Section backgroundColor="subtle">
+          <SectionIntro align="center">
+            <SectionIntro.Heading>{services.title}</SectionIntro.Heading>
+            {services.subsidized.show && <SectionIntro.Description>{services.subsidized.text}</SectionIntro.Description>}
+          </SectionIntro>
+          <Grid>
             {services.items.map((service) => {
               const Icon = icons[service.icon] ?? HeartIcon;
               return (
-                <Stack key={service.title} direction="horizontal">
-                  <Stack.Item><Icon size={24} /></Stack.Item>
-                  <Stack gap="none">
-                    <Heading as="h3" variant="small">{service.title}</Heading>
-                    <Text>{service.text}</Text>
-                  </Stack>
-                </Stack>
+                <Grid.Column key={service.title} span={{ xsmall: 12, medium: 6, large: 4 }}>
+                  <Pillar>
+                    <Pillar.Icon icon={<Icon />} />
+                    <Pillar.Heading>{service.title}</Pillar.Heading>
+                    <Pillar.Description>{service.text}</Pillar.Description>
+                  </Pillar>
+                </Grid.Column>
               );
             })}
-            {services.subsidized.show && <Text weight="semibold">{services.subsidized.text}</Text>}
-          </Stack>
+          </Grid>
+        </Section>
 
-          <Stack as="section" aria-labelledby="about">
-            <Heading as="h2" id="about" variant="medium">{about.title}</Heading>
+        <Section>
+          <SectionIntro align="center">
+            <SectionIntro.Heading>{about.title}</SectionIntro.Heading>
             {about.paragraphs.map((paragraph) => (
-              <Text as="p" size="large" key={paragraph}>{paragraph}</Text>
+              <SectionIntro.Description key={paragraph}>{paragraph}</SectionIntro.Description>
             ))}
-          </Stack>
+          </SectionIntro>
+        </Section>
 
-          <Stack as="section" aria-labelledby="faq" align="start">
-            <Heading as="h2" id="faq" variant="medium">{faq.title}</Heading>
-            {faq.items.map((item) => (
-              <Details key={item.question}>
-                <Button as="summary">{item.question}</Button>
-                <Text as="p">{item.answer}</Text>
-              </Details>
-            ))}
+        <Section backgroundColor="subtle">
+          <Stack padding="normal">
+            <FAQ>
+              <FAQ.Heading>{faq.title}</FAQ.Heading>
+              {faq.items.map((item) => (
+                <FAQ.Item key={item.question}>
+                  <FAQ.Question>{item.question}</FAQ.Question>
+                  <FAQ.Answer>
+                    <p>{item.answer}</p>
+                  </FAQ.Answer>
+                </FAQ.Item>
+              ))}
+            </FAQ>
           </Stack>
+        </Section>
 
-          <Stack as="section" align="start">
-            <Heading as="h2" variant="medium">{closing.title}</Heading>
-            <LinkButton href={tel} variant="primary" size="large">{hero.cta} {business.phoneLabel}</LinkButton>
-          </Stack>
-        </Stack>
-      </PageLayout.Content>
+        <Section>
+          <CTABanner align="center">
+            <CTABanner.Heading>{closing.title}</CTABanner.Heading>
+            <CTABanner.ButtonGroup>
+              <Button as="a" href={tel}>{call}</Button>
+            </CTABanner.ButtonGroup>
+          </CTABanner>
+        </Section>
+      </main>
 
-      <PageLayout.Footer divider="line">
-        <Stack direction="horizontal" wrap="wrap">
+      <footer>
+        <Stack direction="horizontal" justifyContent="center" flexWrap="wrap">
           <Text>{business.name} · {business.area}</Text>
-          <Link href={business.instagram} rel="noopener" inline>{footer.instagram}</Link>
+          <Text>
+            <InlineLink href={business.instagram} rel="noopener">{footer.instagram}</InlineLink>
+          </Text>
         </Stack>
-      </PageLayout.Footer>
-    </PageLayout>
+      </footer>
+    </>
   );
 }
