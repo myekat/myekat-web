@@ -31,3 +31,8 @@ body {
   overscroll-behavior: none;
   background: #fdeef0;
 }
+
+/* The drawings keep their size beside long text; Brand has no prop for this. */
+[data-drawing] {
+  flex-shrink: 0;
+}

@@ -1,7 +1,7 @@
 import { Grid, SectionIntro, Stack, Text, useWindowSize } from "@primer/react-brand";
 import { HeartFillIcon, ShieldCheckIcon, SunIcon } from "@primer/octicons-react";
 import { content } from "@/content/site";
-import heart from "@/public/heart.svg";
+import { HeartDrawing } from "./drawings";
 import { Block, useNarrow } from "./shared";
 
 const { about } = content;
@@ -47,7 +47,7 @@ export function AboutSection() {
             <Text as="p" size="200" align={align}>{about.quote}</Text>
           </Stack>
           {/* The heart hugs the outer edge: right beside the text, centered below it on phones. The 310px box sets the line breaks. */}
-          <img src={isMedium ? `${heart.src}#right` : heart.src} alt="" width={isMedium ? 310 : 200} height={isMedium ? 297 : 191} />
+          <HeartDrawing beside={isMedium} />
         </Stack>
       </Grid.Column>
     </Block>

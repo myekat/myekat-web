@@ -1,6 +1,6 @@
 import { Button, Grid, Heading, Stack, Text } from "@primer/react-brand";
 import { content } from "@/content/site";
-import house from "@/public/house.svg";
+import { HouseDrawing } from "./drawings";
 import { Block, tel, useNarrow } from "./shared";
 
 const { hero } = content;
@@ -26,7 +26,7 @@ export function HeroSection() {
               <Button as="a" href="#services" variant="secondary" hasArrow={false}>{hero.secondary}</Button>
             </Stack>
           </Stack>
-          <img src={house.src} alt="" width={260} height={234} />
+          <HouseDrawing />
         </Stack>
       </Grid.Column>
     </Block>
