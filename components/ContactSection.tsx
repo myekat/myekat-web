@@ -2,7 +2,7 @@ import { Grid, Heading, Link, Stack, Text } from "@primer/react-brand";
 import { DeviceMobileIcon, LocationIcon, ShareIcon } from "@primer/octicons-react";
 import { content } from "@/content/site";
 import instagram from "@/public/instagram.svg";
-import { Block, Intro, tel } from "./shared";
+import { Block, Intro, tel, useNarrow } from "./shared";
 
 const { business, contact, footer } = content;
 
@@ -16,6 +16,7 @@ function InstagramLink() {
 }
 
 export function ContactSection() {
+  const narrow = useNarrow();
   const channels = [
     { title: contact.phoneTitle, value: business.phoneLabel, href: tel, icon: DeviceMobileIcon },
     { title: contact.areaTitle, value: business.area, icon: LocationIcon },
@@ -25,23 +26,39 @@ export function ContactSection() {
     <Block id="contact">
       <Intro id="contact-title" title={contact.title} text={contact.text} />
       {/* New contact channels (form, email) get their own column here. */}
-      {channels.map(({ title, value, href, icon: Icon }) => (
-        <Grid.Column key={title} span={{ xsmall: 12, medium: 4 }}>
-          <Stack direction="horizontal" alignItems="flex-start" padding="none" gap="normal">
-            <Icon size={24} fill="#c2405a" />
-            <Stack padding="none" gap="condensed" alignItems="flex-start">
-              <Heading as="h3" size="subhead-large">{title}</Heading>
-              {href === business.instagram ? (
-                <InstagramLink />
-              ) : href ? (
-                <Link href={href} arrowDirection="none">{value}</Link>
-              ) : (
-                <Text as="p" size="200" weight="medium">{value}</Text>
-              )}
-            </Stack>
-          </Stack>
-        </Grid.Column>
-      ))}
+      {channels.map(({ title, value, href, icon: Icon }) => {
+        const heading = <Heading as="h3" size="subhead-large">{title}</Heading>;
+        const detail =
+          href === business.instagram ? (
+            <InstagramLink />
+          ) : href ? (
+            <Link href={href} arrowDirection="none">{value}</Link>
+          ) : (
+            <Text as="p" size="200" weight="medium">{value}</Text>
+          );
+        return (
+          <Grid.Column key={title} span={{ xsmall: 12, medium: 4 }}>
+            {narrow ? (
+              // Phones: icon and title share a line, centered over the detail.
+              <Stack padding="condensed" gap="condensed" alignItems="center">
+                <Stack direction={{ narrow: "horizontal" }} alignItems="center" justifyContent="center" padding="none" gap="condensed">
+                  <Icon size={24} fill="#c2405a" />
+                  {heading}
+                </Stack>
+                {detail}
+              </Stack>
+            ) : (
+              <Stack direction="horizontal" alignItems="flex-start" padding="none" gap="normal">
+                <Icon size={24} fill="#c2405a" />
+                <Stack padding="none" gap="condensed" alignItems="flex-start">
+                  {heading}
+                  {detail}
+                </Stack>
+              </Stack>
+            )}
+          </Grid.Column>
+        );
+      })}
     </Block>
   );
 }

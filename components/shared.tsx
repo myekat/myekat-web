@@ -1,4 +1,4 @@
-import { Grid, Section, SectionIntro, Text } from "@primer/react-brand";
+import { Grid, Section, SectionIntro, Text, useWindowSize } from "@primer/react-brand";
 import type { ComponentProps, ReactNode } from "react";
 import { content } from "@/content/site";
 
@@ -8,20 +8,23 @@ export const tel = `tel:${content.business.phone}`;
 export const pink = "#fdeef0";
 export const deepPink = "#fbdce1";
 
+/** Phones center the hero, section headings and the footer. False until mounted, so the static page starts as the desktop one. */
+export const useNarrow = () => useWindowSize().isMedium === false;
+
 export function Intro({ id, title, text }: { id: string; title: string; text?: string }) {
+  const align = useNarrow() ? "center" : "start";
   return (
     <Grid.Column span={12}>
-      <SectionIntro fullWidth>
+      <SectionIntro fullWidth align={align}>
         <SectionIntro.Heading as="h2" id={id}>{title}</SectionIntro.Heading>
       </SectionIntro>
       {/* Outside SectionIntro, whose description is narrow and wraps short sentences. */}
-      {text && <Text as="p" size="200" variant="muted">{text}</Text>}
+      {text && <Text as="p" size="200" variant="muted" align={align}>{text}</Text>}
     </Grid.Column>
   );
 }
 
-// Phones need the larger step: "condensed" leaves sections touching there.
-const space = { narrow: "normal", regular: "condensed", wide: "condensed" } as const;
+const space = { narrow: "condensed", regular: "condensed", wide: "condensed" } as const;
 
 type BlockProps = { children: ReactNode } & Omit<ComponentProps<typeof Section>, "children">;
 
