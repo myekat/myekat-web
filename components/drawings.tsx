@@ -1,35 +1,51 @@
-// The line drawings live in the page, not in <img> files: phones freeze an animated image
-// once it scrolls out of view. They move with SVG's own <animate>, so no CSS is needed.
+import { useEffect, useRef } from "react";
+
+// Phones can freeze animated images, CSS animations and SVG <animate>, depending on their settings.
+// So each frame is drawn from JavaScript, which none of those settings stop.
 
 const pink = "#f46d7f";
 const brown = "#72331d";
 
-type LineProps = {
-  d: string;
-  color: string;
-  width: number;
+const cycle = 8000;
+// The dash is as long as the line; a little more hides its round end too.
+const hidden = 1.01;
+
+type Timing = {
   /** Seconds before the first redraw; the line shows complete until then. */
   delay: number;
-  /** Shares of the 8s cycle at which the line is gone, and at which it is back. */
+  /** Shares of the cycle at which the line is gone, and at which it is back. */
   erased: number;
   redrawn: number;
 };
 
+type LineProps = Timing & { d: string; color: string; width: number };
+
+const ease = (x: number) => x * x * (3 - 2 * x);
+
+/** 0 is the complete line. It leaves through one end and is drawn again from the other. */
+function dashOffset(elapsed: number, { delay, erased, redrawn }: Timing) {
+  const time = elapsed - delay * 1000;
+  if (time < 0) return 0;
+  const progress = (time % cycle) / cycle;
+  if (progress < erased) return -hidden * ease(progress / erased);
+  if (progress < redrawn) return hidden * (1 - ease((progress - erased) / (redrawn - erased)));
+  return 0;
+}
+
 function Line({ d, color, width, delay, erased, redrawn }: LineProps) {
+  const path = useRef<SVGPathElement>(null);
+
+  useEffect(() => {
+    const start = performance.now();
+    let frame = requestAnimationFrame(function draw(now) {
+      path.current?.setAttribute("stroke-dashoffset", dashOffset(now - start, { delay, erased, redrawn }).toFixed(4));
+      frame = requestAnimationFrame(draw);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [delay, erased, redrawn]);
+
   return (
-    <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 2">
-      <animate
-        attributeName="stroke-dashoffset"
-        // Erase, jump to the other end while invisible, draw again, rest.
-        values="0;-1.01;1.01;0;0"
-        keyTimes={`0;${erased};${erased + 0.0001};${redrawn};1`}
-        calcMode="spline"
-        keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1"
-        dur="8s"
-        begin={`${delay}s`}
-        repeatCount="indefinite"
-      />
-    </path>
+    <path ref={path} d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 2" />
   );
 }
 
