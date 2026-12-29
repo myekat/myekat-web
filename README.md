@@ -7,6 +7,7 @@ npm ci
 npm run dev
 ```
 
-Τα κείμενα και τα στοιχεία επικοινωνίας βρίσκονται στο `content/site.ts`.
+Όλα τα κείμενα και τα στοιχεία επικοινωνίας βρίσκονται στο `content/site.json`.
+Κανόνες για agents: `AGENTS.md`.
 
-Deploy: Settings → Pages → Source: GitHub Actions. Κάθε push στο `main` δημοσιεύει τη σελίδα.
+Deploy: Settings → Pages → Source: GitHub Actions. Κάθε merge στο `main` δημοσιεύει τη σελίδα.
