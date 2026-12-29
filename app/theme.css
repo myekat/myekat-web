@@ -24,3 +24,10 @@
 html {
   scroll-padding-top: 112px;
 }
+
+/* No white beyond the page: stop the rubber-band scroll, and paint what is behind it pink. */
+html,
+body {
+  overscroll-behavior: none;
+  background: #fdeef0;
+}

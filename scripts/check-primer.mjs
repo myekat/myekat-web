@@ -2,8 +2,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// theme.css may set Primer Brand's variables, plus the few properties that keep the header on screen.
-const sticky = ["position", "top", "z-index", "padding-block", "background", "border-bottom", "scroll-padding-top"];
+// theme.css may set Primer Brand's variables, plus the few properties that keep the header on screen and the overscroll pink.
+const sticky = ["position", "top", "z-index", "padding-block", "background", "border-bottom", "scroll-padding-top", "overscroll-behavior"];
 const theme = join("app", "theme.css");
 const problems = [];
 for (const root of ["app", "components"]) {
