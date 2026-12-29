@@ -1,4 +1,4 @@
-import { Grid, SectionIntro, Stack, Text } from "@primer/react-brand";
+import { Grid, SectionIntro, Stack, Text, useWindowSize } from "@primer/react-brand";
 import { HeartFillIcon, ShieldCheckIcon, SunIcon } from "@primer/octicons-react";
 import { content } from "@/content/site";
 import heart from "@/public/heart.svg";
@@ -10,6 +10,7 @@ const { about } = content;
 const valueIcons = [HeartFillIcon, ShieldCheckIcon, SunIcon];
 
 export function AboutSection() {
+  const { isMedium } = useWindowSize();
   return (
     <Block id="about">
       <Grid.Column span={12}>
@@ -38,7 +39,8 @@ export function AboutSection() {
             <Text as="p" size="200">{about.lead}</Text>
             <Text as="p" size="200">{about.quote}</Text>
           </Stack>
-          <img src={heart.src} alt="" width={310} height={297} />
+          {/* The heart hugs the outer edge: right beside the text, left below it. The 310px box sets the line breaks. */}
+          <img src={isMedium ? `${heart.src}#right` : heart.src} alt="" width={310} height={297} />
         </Stack>
       </Grid.Column>
     </Block>

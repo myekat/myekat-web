@@ -1,4 +1,4 @@
-import { Grid, Pillar, Text } from "@primer/react-brand";
+import { Grid, Heading, Stack, Text } from "@primer/react-brand";
 import { AccessibilityIcon, HeartIcon, PeopleIcon, PlusCircleIcon, SparkleIcon } from "@primer/octicons-react";
 import { content } from "@/content/site";
 import { Block, Intro, Row } from "./shared";
@@ -22,11 +22,13 @@ export function ServicesSection() {
         const Icon = icons[service.icon] ?? HeartIcon;
         return (
           <Grid.Column key={service.title} span={{ xsmall: 12, medium: 6, large: 4 }}>
-            <Pillar>
-              <Pillar.Icon icon={<Icon />} color="pink" />
-              <Pillar.Heading>{service.title}</Pillar.Heading>
-              <Pillar.Description>{service.text}</Pillar.Description>
-            </Pillar>
+            <Stack direction="horizontal" alignItems="flex-start" padding="none" gap="normal">
+              <Icon size={24} fill="#c2405a" />
+              <Stack padding="none" gap="condensed">
+                <Heading as="h3" size="subhead-large">{service.title}</Heading>
+                <Text as="p" size="200" variant="muted">{service.text}</Text>
+              </Stack>
+            </Stack>
           </Grid.Column>
         );
       })}
