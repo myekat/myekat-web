@@ -1,11 +1,7 @@
 "use client";
 
-import { BaseStyles, ThemeProvider } from "@primer/react";
+import { ThemeProvider } from "@primer/react-brand";
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider colorMode="day">
-      <BaseStyles>{children}</BaseStyles>
-    </ThemeProvider>
-  );
+  return <ThemeProvider colorMode="light">{children}</ThemeProvider>;
 }

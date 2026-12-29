@@ -1,0 +1,33 @@
+/* The only CSS of our own, for what Primer Brand has no prop for.
+   Primary button in the logo's pink: #c2405a keeps white text readable (5:1). */
+:root,
+:root [data-color-mode] {
+  --brand-button-primary-bgColor-rest: #c2405a;
+  --brand-button-primary-bgColor-hover: #a8324a;
+  --brand-button-primary-bgColor-active: #8f293e;
+  --brand-button-primary-borderColor-rest: #c2405a;
+  --brand-button-primary-borderColor-hover: #a8324a;
+  --brand-button-primary-borderColor-active: #8f293e;
+}
+
+/* The header stays on screen. Brand has no component or prop for this. */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-block: 8px;
+  background: #fdeef0;
+  border-bottom: 1px solid #fbdce1;
+}
+
+/* Anchor links must not land underneath it. */
+html {
+  scroll-padding-top: 112px;
+}
+
+/* No white beyond the page: stop the rubber-band scroll, and paint what is behind it pink. */
+html,
+body {
+  overscroll-behavior: none;
+  background: #fdeef0;
+}

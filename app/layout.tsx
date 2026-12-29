@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { content, siteUrl } from "@/content/site";
 import { Providers } from "@/components/Providers";
-import "@primer/primitives/dist/css/primitives.css";
-import "@primer/primitives/dist/css/functional/themes/light.css";
+import "@primer/react-brand/lib/css/main.css";
+import "./theme.css";
+
+export const viewport: Viewport = { themeColor: "#fdeef0" };
 
 export const metadata: Metadata = {
   title: content.seo.title,
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={content.seo.language} data-color-mode="light" data-light-theme="light">
+    <html lang={content.seo.language} data-color-mode="light">
       <body>
         <Providers>{children}</Providers>
       </body>
