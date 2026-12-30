@@ -12,6 +12,7 @@ const jsonLd = {
   url: `${siteUrl}/`,
   image: `${siteUrl}/og.jpg`,
   telephone: business.phone,
+  email: business.email,
   address: {
     "@type": "PostalAddress",
     addressLocality: business.city,

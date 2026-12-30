@@ -1,7 +1,7 @@
 import { Button, Link, Stack, Text, useWindowSize } from "@primer/react-brand";
 import { content } from "@/content/site";
 import logo from "@/public/logo.svg";
-import { Block, Row, tel } from "./shared";
+import { Block, Row, tel, useNarrow } from "./shared";
 
 const { business, hero, nav } = content;
 
@@ -9,6 +9,8 @@ export function SiteHeader() {
   // There is no room for the links on a phone, and without CSS they can only be left out.
   const { isLarge, isXLarge, isXXLarge } = useWindowSize();
   const isWide = isLarge || isXLarge || isXXLarge;
+  // The medium button wraps onto two lines on narrow phones.
+  const buttonSize = useNarrow() ? "small" : "medium";
 
   return (
     <header id="site-header">
@@ -28,7 +30,7 @@ export function SiteHeader() {
                 </Stack>
               </nav>
             ) : <></>}
-            <Button as="a" href={tel} variant="primary" hasArrow={false}>{hero.cta}</Button>
+            <Button as="a" href={tel} variant="primary" size={buttonSize} hasArrow={false}>{hero.cta}</Button>
           </Stack>
         </Row>
       </Block>
