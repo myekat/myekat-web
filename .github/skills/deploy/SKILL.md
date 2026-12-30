@@ -7,4 +7,4 @@ description: How the site reaches GitHub Pages. Use whenever asked to deploy or 
 
 - Merging to `main` runs `.github/workflows/deploy.yml`, which publishes `out/` to GitHub Pages.
 - Never push built files or edit the published site by hand.
-- Watch the run with `gh run watch`, then check https://myekat.github.io/web/ loads.
+- Watch the run with `gh run watch`, then check https://myekat.gr/ loads.
