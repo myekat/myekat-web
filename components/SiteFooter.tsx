@@ -22,7 +22,10 @@ export function SiteFooter() {
             </Stack>
             {/* Label carries the purple: Text has no color prop. */}
             <Stack padding="none" gap={4} alignItems={{ narrow: "center", regular: "flex-end", wide: "flex-end" }}>
-              <Label color="red" size="small">v{process.env.NEXT_PUBLIC_VERSION}</Label>
+              <Stack direction={{ narrow: "horizontal", regular: "horizontal", wide: "horizontal" }} padding="none" gap={4}>
+                <Label color="yellow" size="small">{footer.stage}</Label>
+                <Label color="red" size="small">v{process.env.NEXT_PUBLIC_VERSION}</Label>
+              </Stack>
               <Label color="purple" size="small">{footer.poweredBy} {footer.poweredName}</Label>
             </Stack>
           </Stack>

@@ -7,8 +7,9 @@
     "country": "GR",
     "phone": "+306986873297",
     "phoneLabel": "698 687 3297",
+    "email": "info@myekat.gr",
     "instagram": "https://www.instagram.com/frontidastospitiekat/",
-    "shortName": "ΕΚΑΤ",
+    "shortName": "myEKAT",
     "descriptor": "Φροντίδα στο σπίτι"
   },
   "seo": {
@@ -87,6 +88,7 @@
   },
   "footer": {
     "instagram": "Instagram",
+    "stage": "alpha",
     "poweredBy": "Powered by",
     "poweredName": "NextOracle"
   },
