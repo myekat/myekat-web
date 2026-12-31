@@ -10,7 +10,7 @@ const jsonLd = {
   name: business.name,
   description: seo.description,
   url: `${siteUrl}/`,
-  image: `${siteUrl}/og.jpg`,
+  image: `${siteUrl}/share.jpg`,
   telephone: business.phone,
   email: business.email,
   address: {
